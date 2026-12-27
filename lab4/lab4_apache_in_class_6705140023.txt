@@ -1,0 +1,44 @@
+LAB 4 - APACHE IN-CLASS EXERCISE
+Name: Htet Soe Lin
+Student ID: 6705140023
+Date: 2026-09-30
+========================================
+--- TASK 1 ---
+      7 200
+      4 404
+--- TASK 1c (User-Agent comparison) ---
+::1 - - [30/Sep/2026:14:22:22 +0000] "GET /missing-page.html HTTP/1.1" 404 341 "-" "curl/8.5.0"
+10.244.3.182 - - [30/Sep/2026:14:23:06 +0000] "GET / HTTP/1.1" 200 603 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+10.244.4.71 - - [30/Sep/2026:14:23:06 +0000] "GET /favicon.ico HTTP/1.1" 404 341 "https://590b077a6e60021a-1-80.papa.r.killercoda.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+--- TASK 2 ---
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+HTTP/1.1 405 Method Not Allowed
+HTTP/1.1 405 Method Not Allowed
+--- TASK 3 ---
+Method received: GET
+Query string: course=192-442&week=4
+Method received: POST
+POST body: name=student&id=123
+::1 - - [30/Sep/2026:14:28:10 +0000] "GET /cgi-bin/echo.sh?course=192-442&week=4 HTTP/1.1" 200 75 "-" "curl/8.5.0"
+::1 - - [30/Sep/2026:14:28:10 +0000] "POST /cgi-bin/echo.sh HTTP/1.1" 200 64 "-" "curl/8.5.0"
+--- WRITTEN ANSWERS & DIAGNOSES ---
+[Task 1 Question]
+Why are site1/site2 requests missing from access.log?
+Answer: site1 and site2 have separate CustomLog files configured (site1-access.log and site2-access.log), so their traffic does not go to the main access.log.
+[Task 1c Question]
+Why would an administrator care about the User-Agent field?
+Answer: To identify client operating systems and browsers, analyze visitor demographics, and detect malicious bots or automated scanners.
+[Task 2 Question]
+Predicted codes: GET=200, POST=200, PUT=405, DELETE=405.
+Difference between 404 and 405:
+Answer: 404 means the file does not exist. 405 means the file exists, but the requested HTTP method (verb) is not permitted.
+[Task 3 Question]
+Where would a password sent via GET end up?
+Answer: 1) The server access log (/var/log/apache2/access.log) and 2) The browser history / URL address bar.
+[Task 4 Diagnoses]
+- Scenario A: Status 403 Forbidden. Apache user www-data had no read permission on about.html because file mode was set to 000.
+- Scenario B: Status 403 Forbidden. index.html was removed, and 'Options -Indexes' prevented directory listing.
+- Scenario C: Status 200 OK. site1 was disabled, so Apache fell back to the first available virtual host (000-default).
+- Scenario D: No HTTP status (curl exit code 7). The Apache service was stopped completely; nothing was listening on port 80.
+- Scenario E: Syntax error caught by configtest. Reload was refused so Apache safely continued running the old valid configuration.
