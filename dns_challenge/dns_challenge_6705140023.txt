@@ -1,0 +1,27 @@
+===BEGIN DNS CHALLENGE SUBMISSION===
+student_id: 6705140023
+assigned_zone: falcon.lab
+timestamp: 2026-12-26T12:21:28Z
+---[zone file: /etc/bind/db.falcon.lab]---
+$TTL 86400
+@     IN  SOA  ns1.falcon.lab. admin.falcon.lab. (
+            2026122601  ; serial
+            3600        ; refresh
+            1800        ; retry
+            604800      ; expire
+            86400 )     ; minimum
+@     IN  NS   ns1.falcon.lab.
+ns1   IN  A    192.168.202.1
+www   IN  A    192.168.202.40
+mail  IN  A    192.168.202.77
+shop  IN  A    192.168.202.122
+---[named-checkzone]---
+zone falcon.lab/IN: loaded serial 2026122601
+OK
+---[dig @127.0.0.1 www.falcon.lab]---
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13351
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;www.falcon.lab.                        IN      A
+www.falcon.lab.         86400   IN      A       192.168.202.40
+===END DNS CHALLENGE SUBMISSION===
